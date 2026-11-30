@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Ledger.Application/Ledger.Application.csproj" Id="0c3c44df-0a71-47ba-bc73-72f0fac1978c" />
+    <Project Path="src/LedgerForge.Application/LedgerForge.Application.csproj" Id="0c3c44df-0a71-47ba-bc73-72f0fac1978c" />
     <Project Path="src/LedgerForge.Api/LedgerForge.Api.csproj" Id="ce7b8159-0291-4064-8504-38c7608b7219" />
     <Project Path="src/LedgerForge.Domain/LedgerForge.Domain.csproj" Id="fb008d49-70c2-4673-bc49-da701608d905" />
     <Project Path="src/LedgerForge.Infrastructure/LedgerForge.Infrastructure.csproj" Id="21e52400-ee95-499e-a78e-15520b634a62" />

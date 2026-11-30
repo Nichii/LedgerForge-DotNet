@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Ledger.Application\Ledger.Application.csproj" />
+    <ProjectReference Include="..\..\src\LedgerForge.Application\LedgerForge.Application.csproj" />
     <ProjectReference Include="..\..\src\LedgerForge.Domain\LedgerForge.Domain.csproj" />
   </ItemGroup>
 
