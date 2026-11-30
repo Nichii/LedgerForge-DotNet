@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -15,8 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Ledger.Application\Ledger.Application.csproj" />
-    <ProjectReference Include="..\LedgerForge.Domain\LedgerForge.Domain.csproj" />
+    <ProjectReference Include="..\..\src\LedgerForge.Api\LedgerForge.Api.csproj" />
+    <ProjectReference Include="..\..\src\LedgerForge.Infrastructure\LedgerForge.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
