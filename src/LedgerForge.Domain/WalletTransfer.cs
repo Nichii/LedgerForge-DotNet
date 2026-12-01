@@ -28,7 +28,8 @@ public static class WalletTransfer
         ArgumentNullException.ThrowIfNull(senderBalance);
         ArgumentNullException.ThrowIfNull(recipientBalance);
 
-        var transferPosting = JournalPosting.Create(senderAccountId, recipientAccountId, amount);
+        var transferPosting = JournalPosting.Create(
+            JournalPostingKind.WalletTransfer, senderAccountId, recipientAccountId, amount);
 
         posting = null;
         if (!senderBalance.TryDebit(amount, out _))

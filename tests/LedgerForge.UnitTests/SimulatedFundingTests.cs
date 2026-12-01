@@ -20,6 +20,7 @@ public sealed class SimulatedFundingTests
 
         Assert.True(succeeded);
         Assert.NotNull(posting);
+        Assert.Equal(JournalPostingKind.SimulatedFunding, posting.Kind);
         Assert.Equal(ClearingAccountId, posting.DebitAccountId);
         Assert.Equal(WalletAccountId, posting.CreditAccountId);
         Assert.Equal(amountCents, posting.Amount.Cents);

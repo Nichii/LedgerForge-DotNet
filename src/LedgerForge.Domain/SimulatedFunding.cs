@@ -27,7 +27,8 @@ public static class SimulatedFunding
     {
         ArgumentNullException.ThrowIfNull(walletBalance);
 
-        var fundingPosting = JournalPosting.Create(clearingAccountId, walletAccountId, amount);
+        var fundingPosting = JournalPosting.Create(
+            JournalPostingKind.SimulatedFunding, clearingAccountId, walletAccountId, amount);
 
         if (!walletBalance.TryCredit(amount, out _))
         {

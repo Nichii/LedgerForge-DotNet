@@ -23,6 +23,7 @@ public sealed class WalletTransferTests
 
         Assert.Equal(WalletTransferOutcome.Success, outcome);
         Assert.NotNull(posting);
+        Assert.Equal(JournalPostingKind.WalletTransfer, posting.Kind);
         Assert.Equal(SenderAccountId, posting.DebitAccountId);
         Assert.Equal(RecipientAccountId, posting.CreditAccountId);
         Assert.Equal(amountCents, posting.Amount.Cents);

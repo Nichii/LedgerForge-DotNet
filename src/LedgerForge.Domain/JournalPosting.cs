@@ -5,12 +5,18 @@ namespace LedgerForge.Domain;
 /// </summary>
 public sealed class JournalPosting
 {
-    private JournalPosting(Guid debitAccountId, Guid creditAccountId, UsdAmount amount)
+    private JournalPosting(JournalPostingKind kind, Guid debitAccountId, Guid creditAccountId, UsdAmount amount)
     {
+        Kind = kind;
         DebitAccountId = debitAccountId;
         CreditAccountId = creditAccountId;
         Amount = amount;
     }
+
+    /// <summary>
+    /// Gets the operation that produced the posting.
+    /// </summary>
+    public JournalPostingKind Kind { get; }
 
     /// <summary>
     /// Gets the account to debit.
@@ -30,14 +36,25 @@ public sealed class JournalPosting
     /// <summary>
     /// Creates a balanced posting between two distinct accounts.
     /// </summary>
+    /// <param name="kind">The operation that produced the posting.</param>
     /// <param name="debitAccountId">The account to debit.</param>
     /// <param name="creditAccountId">The account to credit.</param>
     /// <param name="amount">The amount to post on both sides.</param>
     /// <returns>The balanced posting.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="kind"/> is undefined.</exception>
     /// <exception cref="ArgumentException">An account ID is empty, or both IDs identify the same account.</exception>
     /// <exception cref="ArgumentNullException"><paramref name="amount"/> is null.</exception>
-    public static JournalPosting Create(Guid debitAccountId, Guid creditAccountId, UsdAmount amount)
+    public static JournalPosting Create(
+        JournalPostingKind kind,
+        Guid debitAccountId,
+        Guid creditAccountId,
+        UsdAmount amount)
     {
+        if (!Enum.IsDefined(kind))
+        {
+            throw new ArgumentOutOfRangeException(nameof(kind), kind, "The posting kind must be defined.");
+        }
+
         if (debitAccountId == Guid.Empty)
         {
             throw new ArgumentException("The debit account ID must not be empty.", nameof(debitAccountId));
@@ -55,6 +72,6 @@ public sealed class JournalPosting
 
         ArgumentNullException.ThrowIfNull(amount);
 
-        return new JournalPosting(debitAccountId, creditAccountId, amount);
+        return new JournalPosting(kind, debitAccountId, creditAccountId, amount);
     }
 }
