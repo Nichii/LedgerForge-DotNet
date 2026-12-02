@@ -9,5 +9,8 @@ public enum JournalPostingKind
     SimulatedFunding = 1,
 
     /// <summary>A transfer between two wallets.</summary>
-    WalletTransfer = 2
+    WalletTransfer = 2,
+
+    /// <summary>A full reversal of an original wallet transfer.</summary>
+    TransferReversal = 3
 }
